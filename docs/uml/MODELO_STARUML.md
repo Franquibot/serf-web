@@ -1,9 +1,6 @@
 # Modelo UML en StarUML
 
-El archivo **`SERF.mdj`** ya está listo en esta carpeta. Ábrelo con StarUML:
-
-1. Instala StarUML (https://staruml.io) o usa el que quedó instalado en `C:\Program Files\StarUML\StarUML.exe`.
-2. **File → Open** → selecciona `docs/uml/SERF.mdj`.
+El archivo **`SERF.mdj`** se abre con StarUML (**File → Open**).
 
 ## Diagramas incluidos
 
@@ -23,22 +20,7 @@ El archivo **`SERF.mdj`** ya está listo en esta carpeta. Ábrelo con StarUML:
 | `serf.reporte` | Patrones de reportes |
 | `serf.web` | Controladores Spring |
 
-## Exportar imágenes para el informe
-
-1. Abre cada diagrama.
-2. **File → Export Diagram → PNG** (o PDF).
-3. Guarda las PNG en `docs/uml/export/` si quieres adjuntarlas.
-
-## Regenerar el `.mdj`
-
-Si lo borras o necesitas recrearlo:
-
-```powershell
-cd serf-web
-powershell -ExecutionPolicy Bypass -File docs\uml\generar-mdj.ps1
-```
-
-Referencia alternativa: `uml-classes.puml` (PlantUML).
+Referencia alternativa en texto: `uml-classes.puml` (PlantUML).
 
 ## Arquitectura en capas
 

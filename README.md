@@ -99,7 +99,7 @@ serf-web/
 │   ├── static/css/estilos.css   Estilos responsive
 │   └── application.properties
 ├── src/test/java/serf/          Pruebas unitarias y de la aplicación web
-└── docs/                        Informe, presentación, guion, plan de usabilidad, guía de Figma y capturas
+└── docs/                        Informe PDF, UML, usabilidad y capturas
 ```
 
 Las clases del dominio (`config`, `modelo`, `servicio`, `reporte`) no dependen de Spring: los patrones están en Java
@@ -114,16 +114,13 @@ puro y `serf.web.ConfiguracionBeans` solo se encarga de conectarlos.
 | Las tildes se ven como `├║` en la terminal | Ejecutar antes `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`. No afecta a la web. |
 | Primera ejecución lenta | Maven descarga las dependencias; las siguientes veces es rápido. |
 
-## UML StarUML
+## Documentación del proyecto
 
-Modelo listo para abrir en StarUML: **`docs/uml/SERF.mdj`**
-
-## Enlaces del proyecto
-
-| Recurso | URL |
+| Recurso | Ubicación |
 |---|---|
-| Prototipo Figma | `https://www.figma.com/design/kcXmOUj0oRfvpqegta9Bi8/SERF-Prototipo` |
-| Repositorio GitHub | `https://github.com/Franquibot/serf-web` |
-| Sustentación PDF | `docs/sustentacion/Sustentacion_Tecnica_SERF.pdf` |
-
-Guías: `docs/figma/`, `docs/uml/`, `docs/usabilidad/`, `docs/presentacion/`.
+| Sustentación técnica (PDF) | `docs/sustentacion/Sustentacion_Tecnica_SERF.pdf` |
+| Modelo StarUML | `docs/uml/SERF.mdj` |
+| Pruebas de usabilidad | `docs/usabilidad/PRUEBAS_USABILIDAD.md` |
+| Capturas de pantalla | `docs/capturas/` |
+| Prototipo Figma | https://www.figma.com/design/kcXmOUj0oRfvpqegta9Bi8/SERF-Prototipo |
+| Repositorio GitHub | https://github.com/Franquibot/serf-web |
