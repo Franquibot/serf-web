@@ -126,7 +126,7 @@ UML StarUML ya generado: **`docs/uml/SERF.mdj`**
 | Recurso | URL |
 |---|---|
 | Prototipo Figma | `https://www.figma.com/design/kcXmOUj0oRfvpqegta9Bi8/SERF-Prototipo` |
-| Repositorio GitHub | `https://github.com/REEMPLAZAR-USUARIO/serf-web` |
+| Repositorio GitHub | `https://github.com/Franquibot/serf-web` |
 | Sustentación PDF | `docs/sustentacion/Sustentacion_Tecnica_SERF.pdf` |
 
 Guías: `docs/figma/`, `docs/uml/`, `docs/usabilidad/`, `docs/presentacion/`.
