@@ -1,4 +1,4 @@
-# SERF — Sistema Empresarial de Gestión de Reportes Financieros
+﻿# SERF — Sistema Empresarial de Gestión de Reportes Financieros
 
 Aplicación web de **FinanCorp S.A.** (sede central en España, filiales en Latinoamérica y Europa) que integra el
 registro de productos importados, las ventas por filial, el inventario y la generación automática de reportes
@@ -25,7 +25,7 @@ financieros consolidados en **EUR**, con marca de agua y firma digital.
 
 | Herramienta | Versión | Cómo comprobar |
 |---|---|---|
-| JDK | 17 o superior | `java -version` |
+| JDK | 17 (LTS) o superior | `java -version` |
 | Git | cualquiera (solo para clonar) | `git --version` |
 
 **No hace falta instalar Maven**: el proyecto incluye Maven Wrapper (`mvnw` / `mvnw.cmd`), que descarga la versión
@@ -109,19 +109,16 @@ puro y `serf.web.ConfiguracionBeans` solo se encarga de conectarlos.
 
 | Problema | Solución |
 |---|---|
-| `JAVA_HOME` no definido o `java` no se reconoce | Instalar JDK 17 y reabrir la terminal. |
+| `JAVA_HOME` no definido o `java` no se reconoce | Instalar JDK 17 o superior y reabrir la terminal. |
 | `Port 8080 was already in use` | Cerrar la otra aplicación o cambiar `server.port`. |
 | Las tildes se ven como `├║` en la terminal | Ejecutar antes `[Console]::OutputEncoding = [System.Text.Encoding]::UTF8`. No afecta a la web. |
 | Primera ejecución lenta | Maven descarga las dependencias; las siguientes veces es rápido. |
 
-## Subir a GitHub y crear el prototipo Figma
+## UML StarUML
 
-Instrucciones paso a paso (cambiar de cuenta `gh`, crear repo, Figma):  
-**`docs/ENTREGA_FIGMA_Y_GITHUB.md`**
+Modelo listo para abrir en StarUML: **`docs/uml/SERF.mdj`**
 
-UML StarUML ya generado: **`docs/uml/SERF.mdj`**
-
-## Enlaces del proyecto (completar antes de EVA)
+## Enlaces del proyecto
 
 | Recurso | URL |
 |---|---|
