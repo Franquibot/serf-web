@@ -1,0 +1,112 @@
+@startuml SERF-Clases-Principales
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+package "serf.config" {
+  class ConfiguracionGlobal <<Singleton>> {
+    - monedaCorporativa: String
+    - tasasAEur: Map
+    - filiales: Map
+    + getInstancia(): ConfiguracionGlobal
+    + convertirAEur(monto, moneda): BigDecimal
+    + registrarFilial(pais, moneda)
+    + formatearMonto(monto): String
+  }
+}
+
+package "serf.servicio" {
+  class RegistroProductos {
+    + registrar(...): Producto
+    + buscar(codigo): Producto
+    + listar(): List
+  }
+  class ServicioVentas {
+    + registrar(...): Venta
+    + listar(): List
+  }
+  class Inventario {
+    + agregar(pais, codigo, cant)
+    + stock(pais, codigo): int
+    + descontar(pais, codigo, cant)
+  }
+}
+
+package "serf.modelo" {
+  class Producto <<record>>
+  class Venta <<record>>
+  enum Categoria
+  enum MetodoPago
+}
+
+package "serf.reporte" {
+  interface ComponenteReporte {
+    + render(nivel): String
+    + copiar(): ComponenteReporte
+  }
+  class Seccion
+  class Tabla
+  class Parrafo
+  class GraficoBarras
+  class Reporte {
+    + clonar(): Reporte
+    + contenido(): String
+  }
+  class PlantillasReporte {
+    + clonar(tipo): Reporte
+  }
+  class ReporteBuilder {
+    + conEncabezado()
+    + conSeccionIngresos()
+    + build(): Reporte
+  }
+  interface DocumentoReporte {
+    + contenido(): String
+  }
+  abstract class DecoradorReporte
+  class MarcaDeAgua
+  class FirmaDigital
+  class GeneradorReportesFacade {
+    + generarReporteMensual()
+    + generarReporteTrimestral()
+    + generarReporteAnual()
+  }
+}
+
+package "serf.web" <<Spring MVC>> {
+  class InicioController
+  class ProductoController
+  class VentaController
+  class ReporteController
+  class ConfiguracionController
+  class ManejadorErrores
+}
+
+ComponenteReporte <|.. Seccion
+ComponenteReporte <|.. Tabla
+ComponenteReporte <|.. Parrafo
+ComponenteReporte <|.. GraficoBarras
+Seccion o-- ComponenteReporte
+
+DocumentoReporte <|.. Reporte
+DocumentoReporte <|.. DecoradorReporte
+DecoradorReporte <|-- MarcaDeAgua
+DecoradorReporte <|-- FirmaDigital
+DecoradorReporte o-- DocumentoReporte
+
+PlantillasReporte o-- Reporte
+ReporteBuilder ..> Reporte
+GeneradorReportesFacade ..> PlantillasReporte
+GeneradorReportesFacade ..> ReporteBuilder
+GeneradorReportesFacade ..> MarcaDeAgua
+GeneradorReportesFacade ..> FirmaDigital
+
+RegistroProductos ..> ConfiguracionGlobal
+ServicioVentas ..> ConfiguracionGlobal
+ServicioVentas --> Inventario
+RegistroProductos --> Inventario
+
+ReporteController ..> GeneradorReportesFacade
+ProductoController ..> RegistroProductos
+VentaController ..> ServicioVentas
+
+@enduml

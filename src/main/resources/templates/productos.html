@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Productos')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera(${activo})}"></header>
+<main id="contenido">
+  <h1>Productos importados</h1>
+  <p class="sub">Registra los lotes que llegan de China. El costo se convierte automáticamente a EUR.</p>
+  <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+  <section class="tarjeta">
+    <h2>Nuevo producto</h2>
+    <form class="rejilla" th:action="@{/productos}" method="post">
+      <div><label for="codigo">Código de producto</label><input id="codigo" name="codigo" required maxlength="20" placeholder="SP-X02"></div>
+      <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required maxlength="80"></div>
+      <div><label for="descripcion">Descripción técnica</label><input id="descripcion" name="descripcion" required maxlength="200"></div>
+      <div>
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+          <option th:each="c : ${categorias}" th:value="${c}" th:text="${c.etiqueta()}">Laptop</option>
+        </select>
+      </div>
+      <div><label for="costoImportacion">Costo de importación (unidad)</label><input id="costoImportacion" name="costoImportacion" type="number" step="0.01" min="0.01" required></div>
+      <div>
+        <label for="monedaOrigen">Moneda de origen</label>
+        <select id="monedaOrigen" name="monedaOrigen" required>
+          <option th:each="m : ${monedas}" th:value="${m}" th:text="${m}" th:selected="${m == 'CNY'}">CNY</option>
+        </select>
+      </div>
+      <div>
+        <label for="precioSugerido">Precio de venta sugerido</label>
+        <input id="precioSugerido" name="precioSugerido" type="number" step="0.01" min="0.01" required>
+        <p class="ayuda">En la moneda local de la filial destino.</p>
+      </div>
+      <div><label for="proveedor">Proveedor</label><input id="proveedor" name="proveedor" required maxlength="80"></div>
+      <div><label for="fechaImportacion">Fecha de importación</label><input id="fechaImportacion" name="fechaImportacion" type="date" required></div>
+      <div><label for="stockInicial">Cantidad en stock inicial</label><input id="stockInicial" name="stockInicial" type="number" min="1" step="1" required></div>
+      <div>
+        <label for="paisDestino">Filial que recibe el lote</label>
+        <select id="paisDestino" name="paisDestino" required>
+          <option th:each="f : ${filiales}" th:value="${f.key}" th:text="${f.key} + ' (' + ${f.value} + ')'">País</option>
+        </select>
+      </div>
+      <div class="acciones"><button type="submit">Registrar producto</button></div>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Catálogo</h2>
+    <p class="vacio" th:if="${productos.isEmpty()}">Aún no hay productos registrados.</p>
+    <div class="tabla-scroll" th:unless="${productos.isEmpty()}">
+      <table>
+        <thead>
+          <tr><th>Código</th><th>Nombre</th><th>Categoría</th><th class="num">Costo origen</th><th class="num">Costo EUR</th>
+              <th class="num">Precio sugerido</th><th>Proveedor</th><th>Importado</th><th class="num">Stock inicial</th><th>Filial</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="p : ${productos}">
+            <td th:text="${p.codigo}">SP-X01</td>
+            <td th:text="${p.nombre}">Nombre</td>
+            <td th:text="${p.categoria.etiqueta()}">Smartphone</td>
+            <td class="num" th:text="${#numbers.formatDecimal(p.costoImportacion,1,'COMMA',2,'POINT')} + ' ' + ${p.monedaOrigen}">0</td>
+            <td class="num" th:text="${#numbers.formatDecimal(p.costoImportacionEur,1,'COMMA',2,'POINT')}">0</td>
+            <td class="num" th:text="${#numbers.formatDecimal(p.precioVentaSugerido,1,'COMMA',2,'POINT')} + ' ' + ${p.monedaLocal}">0</td>
+            <td th:text="${p.proveedor}">Proveedor</td>
+            <td th:text="${#temporals.format(p.fechaImportacion,'dd/MM/yyyy')}">01/01/2026</td>
+            <td class="num" th:text="${p.stockInicial}">0</td>
+            <td th:text="${p.paisDestino}">País</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

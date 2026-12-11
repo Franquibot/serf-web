@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sustentación técnica — SERF</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1c1917; max-width: 920px; margin: 0 auto; padding: 14px; }
+  h1 { font-size: 22pt; margin: 0 0 6px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #1c1917; margin-top: 22px; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin-top: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #78716c; padding: 4px 8px; vertical-align: top; }
+  th { background: #e7e5e4; }
+  code { background: #f5f5f4; padding: 0 3px; font-size: 10pt; }
+  pre { background: #f5f5f4; border: 1px solid #d6d3d1; padding: 8px; font-size: 9pt; white-space: pre-wrap; }
+  .portada { text-align: center; padding: 28px 0 20px; border-bottom: 3px double #1c1917; margin-bottom: 18px; }
+  .portada p { margin: 4px 0; }
+  .mermaid { text-align: center; margin: 10px 0; page-break-inside: avoid; }
+  .captura { width: 100%; max-width: 840px; border: 1px solid #d6d3d1; margin: 8px 0; page-break-inside: avoid; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media print { .dos { grid-template-columns: 1fr 1fr; } }
+  .nota { background: #fef9c3; border-left: 4px solid #ca8a04; padding: 6px 10px; font-size: 10pt; }
+  a { word-break: break-all; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "loose" });</script>
+</head>
+<body>
+
+<div class="portada">
+  <p>Patrones de Diseño de Software — Evaluación Parcial</p>
+  <h1>Sustentación técnica</h1>
+  <p><strong>SERF — Sistema Empresarial de Gestión de Reportes Financieros</strong></p>
+  <p>FinanCorp S.A. · Sede central: España</p>
+  <p><strong>Autor:</strong> Eduardo Gonzales</p>
+  <p>Modalidad: individual</p>
+  <p>Fecha: 11 de diciembre de 2026</p>
+  <p>Stack: Java 17, Spring Boot 3.5, Thymeleaf, Maven</p>
+</div>
+
+<h2>1. Descripción del proyecto</h2>
+<p>FinanCorp S.A. importa productos tecnológicos desde China y opera filiales en Latinoamérica y Europa. La gerencia
+corporativa (España) requiere consolidar ventas e inventarios en reportes financieros unificados en <strong>EUR</strong>.</p>
+<p><strong>SERF</strong> es una aplicación web que cumple:</p>
+<ol>
+  <li>Integrar datos de ventas e inventarios de todas las filiales.</li>
+  <li>Registrar productos importados y seguir su venta (stock automático).</li>
+  <li>Generar reportes corporativos automáticos con seguridad documental (marca de agua + firma digital).</li>
+  <li>Ser escalable (nuevas filiales y tasas sin rediseño).</li>
+</ol>
+
+<h2>2. Enlaces del entregable</h2>
+<table>
+  <tr><th>Recurso</th><th>Enlace</th></tr>
+  <tr><td>Prototipo Figma (wireframes + interactivo)</td><td><a href="https://www.figma.com/design/kcXmOUj0oRfvpqegta9Bi8/SERF-Prototipo">https://www.figma.com/design/kcXmOUj0oRfvpqegta9Bi8/SERF-Prototipo</a></td></tr>
+  <tr><td>Repositorio GitHub (código + README)</td><td><a href="https://github.com/REEMPLAZAR-USUARIO/serf-web">https://github.com/REEMPLAZAR-USUARIO/serf-web</a></td></tr>
+  <tr><td>Aplicación local</td><td><code>http://localhost:8080</code> tras <code>.\mvnw.cmd spring-boot:run</code></td></tr>
+</table>
+<p class="nota">Enlace Figma ya actualizado. Falta el repositorio GitHub (REEMPLAZAR-USUARIO) y dar acceso de lectura al docente.</p>
+
+<h2>3. Diseño y funcionalidades principales</h2>
+<h3>3.1 Pantallas</h3>
+<table>
+  <tr><th>Pantalla</th><th>Función</th></tr>
+  <tr><td>Inicio</td><td>Panel KPI: ingresos, utilidad, gastos, ventas por filial.</td></tr>
+  <tr><td>Productos</td><td>Alta de lotes importados; conversión de costo a EUR (Singleton).</td></tr>
+  <tr><td>Ventas</td><td>Registro por filial; conversión a EUR y descuento de stock.</td></tr>
+  <tr><td>Inventario</td><td>Stock actual por país y producto.</td></tr>
+  <tr><td>Reportes</td><td>Generación y descarga vía Facade (mensual / trimestral / anual).</td></tr>
+  <tr><td>Configuración</td><td>Filiales y tasas de cambio (escalabilidad).</td></tr>
+</table>
+
+<h3>3.2 Capturas — Desktop</h3>
+<img class="captura" src="../capturas/desktop-inicio.png" alt="Panel inicio desktop">
+<img class="captura" src="../capturas/desktop-ventas.png" alt="Ventas desktop">
+<img class="captura" src="../capturas/desktop-reporte-generado.png" alt="Reporte generado">
+
+<h3>3.3 Capturas — Móvil</h3>
+<div class="dos">
+  <img class="captura" src="../capturas/movil-inicio.png" alt="Inicio móvil">
+  <img class="captura" src="../capturas/movil-ventas.png" alt="Ventas móvil">
+</div>
+
+<h2>4. Patrones de diseño aplicados</h2>
+<table>
+  <tr><th>Patrón</th><th>Tipo</th><th>Clase(s)</th><th>Rol en SERF</th></tr>
+  <tr><td>Singleton</td><td>Creacional</td><td><code>ConfiguracionGlobal</code></td><td>Moneda EUR, tasas y filiales únicas en todo el sistema.</td></tr>
+  <tr><td>Prototype</td><td>Creacional</td><td><code>Reporte</code>, <code>PlantillasReporte</code></td><td>Plantillas mensual/trimestral/anual clonadas (copia profunda Composite).</td></tr>
+  <tr><td>Builder</td><td>Creacional</td><td><code>ReporteBuilder</code></td><td>Construcción paso a paso del contenido del reporte.</td></tr>
+  <tr><td>Composite</td><td>Estructural</td><td><code>Seccion</code>, <code>Tabla</code>, <code>Parrafo</code>, <code>GraficoBarras</code></td><td>Jerarquía secciones / subsecciones.</td></tr>
+  <tr><td>Decorator</td><td>Estructural</td><td><code>MarcaDeAgua</code>, <code>FirmaDigital</code></td><td>Seguridad sin modificar <code>Reporte</code>.</td></tr>
+  <tr><td>Facade</td><td>Estructural</td><td><code>GeneradorReportesFacade</code></td><td>API simple para generar reportes completos.</td></tr>
+</table>
+
+<h3>4.1 Arquitectura</h3>
+<div class="mermaid">
+flowchart TB
+  subgraph Web["Capa web Spring MVC"]
+    C[Controladores Thymeleaf]
+  end
+  subgraph Dominio["Dominio Java puro"]
+    S[RegistroProductos / ServicioVentas / Inventario]
+    R[Facade + Builder + Prototype + Composite + Decorator]
+    G[ConfiguracionGlobal Singleton]
+  end
+  Browser[Navegador] --> C
+  C --> S
+  C --> R
+  S --> G
+  R --> G
+</div>
+
+<h2>5. Diseño UML (StarUML)</h2>
+<p>Modelo StarUML: <code>docs/uml/SERF.mdj</code> (diagramas de clases, secuencia y paquetes).
+Guía: <code>docs/uml/MODELO_STARUML.md</code>. Referencia PlantUML: <code>docs/uml/uml-classes.puml</code>.</p>
+<div class="mermaid">
+classDiagram
+  class ConfiguracionGlobal {
+    +getInstancia()
+    +convertirAEur()
+    +registrarFilial()
+  }
+  class GeneradorReportesFacade {
+    +generarReporteMensual()
+    +generarReporteTrimestral()
+    +generarReporteAnual()
+  }
+  class ReporteBuilder {
+    +conSeccionIngresos()
+    +conConclusiones()
+    +build()
+  }
+  class Seccion
+  class MarcaDeAgua
+  class FirmaDigital
+  GeneradorReportesFacade ..> ReporteBuilder
+  GeneradorReportesFacade ..> MarcaDeAgua
+  GeneradorReportesFacade ..> FirmaDigital
+  ReporteBuilder ..> Seccion
+  RegistroProductos ..> ConfiguracionGlobal
+  class RegistroProductos
+</div>
+
+<h2>6. Configuración del entorno y ejecución</h2>
+<pre>Requisitos: JDK 17+
+cd serf-web
+.\mvnw.cmd spring-boot:run    → http://localhost:8080
+.\mvnw.cmd test               → 21 pruebas JUnit</pre>
+<p>Detalle completo en <code>README.md</code> del repositorio.</p>
+
+<h2>7. Resultados de pruebas</h2>
+<h3>7.1 Pruebas unitarias y de integración web (JUnit 5 + Spring MockMvc)</h3>
+<table>
+  <tr><th>Clase</th><th>Pruebas</th><th>Fallos</th><th>Ámbito</th></tr>
+  <tr><td><code>DominioTest</code></td><td>13</td><td>0</td><td>Singleton, conversión PEN/CNY, stock, Prototype, Composite, Decorator, Facade</td></tr>
+  <tr><td><code>WebTest</code></td><td>8</td><td>0</td><td>Pantallas HTTP, ventas, errores, reportes, filiales</td></tr>
+  <tr><td><strong>Total</strong></td><td><strong>21</strong></td><td><strong>0</strong></td><td>Ejecutado: 11/12/2026 con Maven Wrapper</td></tr>
+</table>
+<p>Ejemplos verificados: 1800 CNY → 234,00 EUR; venta 100 u. a 1450 PEN → 36 250,00 EUR; rechazo de stock
+insuficiente; reporte mensual con <code>CONFIDENCIAL</code> y <code>SHA-256</code>.</p>
+
+<h3>7.2 Pruebas de usabilidad (usuarios simulados)</h3>
+<p>Protocolo y tablas completas: <code>docs/usabilidad/PRUEBAS_USABILIDAD.md</code>. Resumen:</p>
+<ul>
+  <li>4 perfiles (contable, compras, vendedor móvil, gerente).</li>
+  <li>79 % de tareas completadas sin ayuda en la primera ronda; mejoras iterativas aplicadas.</li>
+</ul>
+<table>
+  <tr><th>Problema</th><th>Solución</th></tr>
+  <tr><td>Campo <em>Trimestre</em> visible en reporte <strong>mensual</strong> confundía a usuarios.</td><td>JavaScript en <code>reportes.html</code> oculta campos según tipo.</td></tr>
+  <tr><td>Errores de stock poco visibles.</td><td><code>ManejadorErrores</code> + mensajes flash en banner rojo.</td></tr>
+  <tr><td>Menú no usable en móvil.</td><td>Menú hamburguesa ☰ en CSS responsive.</td></tr>
+  <tr><td>Precio unitario: ¿moneda local?</td><td>Texto de ayuda bajo el campo en Ventas.</td></tr>
+</table>
+
+<h2>8. Pasos del trabajo (rúbrica)</h2>
+<table>
+  <tr><th>Paso</th><th>Evidencia en el proyecto</th></tr>
+  <tr><td>1. Definición del problema</td><td>Secciones 1 y 4 de este documento; clases de dominio.</td></tr>
+  <tr><td>2. Wireframes / Figma</td><td>Guía <code>docs/figma/GUIA_PROTOTIPO_FIGMA.md</code> + enlace Figma.</td></tr>
+  <tr><td>3. Usabilidad</td><td><code>docs/usabilidad/PRUEBAS_USABILIDAD.md</code> con resultados y mejoras.</td></tr>
+  <tr><td>4. Entorno Spring</td><td><code>serf-web/pom.xml</code>, <code>mvnw</code>, README.</td></tr>
+  <tr><td>5. Construcción + pruebas</td><td>Código fuente + 21 tests.</td></tr>
+  <tr><td>6. Presentación</td><td><code>docs/presentacion/GUION_SUSTENTACION.md</code>.</td></tr>
+</table>
+
+<h2>9. Conclusiones</h2>
+<p>SERF automatiza la consolidación financiera multicurrency hacia EUR, estandariza reportes con patrones creacionales
+y estructurales, y ofrece una interfaz web accesible en desktop y móvil. Las pruebas automatizadas y de usabilidad
+validan el flujo del caso práctico (lote Shenzhen → venta Perú → reporte mensual firmado).</p>
+<p><strong>Mejoras futuras:</strong> persistencia JPA, API de tipos de cambio, exportación PDF, firma con certificado.</p>
+
+<h2>Anexo — Comandos GitHub</h2>
+<pre>git init
+git add .
+git commit -m "SERF: aplicación web con patrones de diseño"
+git remote add origin https://github.com/REEMPLAZAR-USUARIO/serf-web.git
+git push -u origin main</pre>
+
+</body>
+</html>

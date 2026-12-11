@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo} + ' · SERF'">SERF</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header th:fragment="cabecera(activo)" class="cabecera">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <div class="cabecera-fila">
+    <a class="marca" th:href="@{/}">SERF <small>FinanCorp S.A.</small></a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Abrir menú">
+    <label for="menu-toggle" class="menu-boton" aria-hidden="true">☰ Menú</label>
+    <nav class="menu" aria-label="Principal">
+      <a th:href="@{/}" th:classappend="${activo == 'inicio'} ? 'activo'">Inicio</a>
+      <a th:href="@{/productos}" th:classappend="${activo == 'productos'} ? 'activo'">Productos</a>
+      <a th:href="@{/ventas}" th:classappend="${activo == 'ventas'} ? 'activo'">Ventas</a>
+      <a th:href="@{/inventario}" th:classappend="${activo == 'inventario'} ? 'activo'">Inventario</a>
+      <a th:href="@{/reportes}" th:classappend="${activo == 'reportes'} ? 'activo'">Reportes</a>
+      <a th:href="@{/configuracion}" th:classappend="${activo == 'configuracion'} ? 'activo'">Configuración</a>
+    </nav>
+  </div>
+</header>
+<div th:fragment="mensajes" aria-live="polite">
+  <p class="aviso ok" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
+  <p class="aviso error" role="alert" th:if="${error}" th:text="${error}"></p>
+</div>
+<footer th:fragment="pie" class="pie">
+  SERF · Sistema Empresarial de Gestión de Reportes Financieros · Moneda corporativa: EUR
+</footer>
+</body>
+</html>

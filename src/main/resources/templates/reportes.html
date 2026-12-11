@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera(${activo})}"></header>
+<main id="contenido">
+  <h1>Reportes financieros</h1>
+  <p class="sub">Genera el reporte consolidado de todas las filiales, con marca de agua y firma digital.</p>
+  <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+  <section class="tarjeta">
+    <h2>Parámetros</h2>
+    <form class="rejilla" id="form-reporte" th:action="@{/reportes/generar}" method="post">
+      <div>
+        <label for="tipo">Tipo de reporte</label>
+        <select id="tipo" name="tipo">
+          <option value="MENSUAL" th:selected="${tipo == 'MENSUAL'}">Mensual de ingresos</option>
+          <option value="TRIMESTRAL" th:selected="${tipo == 'TRIMESTRAL'}">Trimestral de gastos e ingresos</option>
+          <option value="ANUAL" th:selected="${tipo == 'ANUAL'}">Anual consolidado</option>
+        </select>
+      </div>
+      <div><label for="anio">Año</label><input id="anio" name="anio" type="number" min="2000" max="2100" th:value="${anio}" required></div>
+      <div id="campo-mes">
+        <label for="mes">Mes</label>
+        <select id="mes" name="mes">
+          <option th:each="m : ${#numbers.sequence(1,12)}" th:value="${m}" th:text="${m}" th:selected="${m == mes}">1</option>
+        </select>
+      </div>
+      <div id="campo-trimestre">
+        <label for="trimestre">Trimestre</label>
+        <select id="trimestre" name="trimestre">
+          <option th:each="t : ${#numbers.sequence(1,4)}" th:value="${t}" th:text="'T' + ${t}" th:selected="${t == trimestre}">T1</option>
+        </select>
+      </div>
+      <div><label for="firmante">Firmante</label><input id="firmante" name="firmante" th:value="${firmante}" maxlength="80"></div>
+      <div class="acciones">
+        <button type="submit">Generar reporte</button>
+        <button type="submit" class="secundario" formaction="/reportes/descargar">Descargar .txt</button>
+      </div>
+    </form>
+    <p class="ayuda">Los datos de demostración corresponden a noviembre de 2026 (trimestre 4).</p>
+  </section>
+
+  <section class="tarjeta" th:if="${reporte}">
+    <h2>Reporte generado</h2>
+    <pre class="reporte" th:text="${reporte}"></pre>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+<script>
+  // Muestra solo los campos que aplican al tipo elegido.
+  const tipo = document.getElementById('tipo');
+  function ajustar() {
+    document.getElementById('campo-mes').style.display = tipo.value === 'MENSUAL' ? '' : 'none';
+    document.getElementById('campo-trimestre').style.display = tipo.value === 'TRIMESTRAL' ? '' : 'none';
+  }
+  tipo.addEventListener('change', ajustar);
+  ajustar();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# SERF build
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+.DS_Store
+docs/capturas/_*.html

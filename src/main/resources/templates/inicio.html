@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera(${activo})}"></header>
+<main id="contenido">
+  <h1>Panel corporativo</h1>
+  <p class="sub">Resumen consolidado de todas las filiales, en <span th:text="${moneda}">EUR</span>.</p>
+  <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+  <section class="kpis" aria-label="Indicadores">
+    <div class="kpi"><span>Ingresos</span><strong th:text="${moneda} + ' ' + ${#numbers.formatDecimal(ingresos,1,'COMMA',2,'POINT')}">EUR 0</strong></div>
+    <div class="kpi"><span>Utilidad bruta</span><strong th:text="${moneda} + ' ' + ${#numbers.formatDecimal(utilidad,1,'COMMA',2,'POINT')}">EUR 0</strong></div>
+    <div class="kpi"><span>Gastos de importación</span><strong th:text="${moneda} + ' ' + ${#numbers.formatDecimal(gastos,1,'COMMA',2,'POINT')}">EUR 0</strong></div>
+    <div class="kpi"><span>Ventas registradas</span><strong th:text="${numVentas}">0</strong></div>
+    <div class="kpi"><span>Productos</span><strong th:text="${numProductos}">0</strong></div>
+    <div class="kpi"><span>Filiales</span><strong th:text="${numFiliales}">0</strong></div>
+  </section>
+
+  <div class="dos-col">
+    <section class="tarjeta">
+      <h2>Ingresos por filial</h2>
+      <p class="vacio" th:if="${ingresosPorPais.isEmpty()}">Aún no hay ventas.</p>
+      <div class="tabla-scroll" th:unless="${ingresosPorPais.isEmpty()}">
+        <table>
+          <thead><tr><th>País</th><th class="num">Ingresos</th></tr></thead>
+          <tbody>
+            <tr th:each="e : ${ingresosPorPais}">
+              <td th:text="${e.key}">País</td>
+              <td class="num" th:text="${#numbers.formatDecimal(e.value,1,'COMMA',2,'POINT')}">0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Últimas ventas</h2>
+      <p class="vacio" th:if="${ultimasVentas.isEmpty()}">Aún no hay ventas.</p>
+      <div class="tabla-scroll" th:unless="${ultimasVentas.isEmpty()}">
+        <table>
+          <thead><tr><th>Factura</th><th>País</th><th class="num">Total</th></tr></thead>
+          <tbody>
+            <tr th:each="v : ${ultimasVentas}">
+              <td th:text="${v.numeroFactura}">F-1</td>
+              <td th:text="${v.pais}">País</td>
+              <td class="num" th:text="${#numbers.formatDecimal(v.totalEur,1,'COMMA',2,'POINT')}">0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="tarjeta">
+    <h2>Acciones rápidas</h2>
+    <p>
+      <a class="boton" th:href="@{/productos}">Registrar producto</a>
+      <a class="boton" th:href="@{/ventas}">Registrar venta</a>
+      <a class="boton" th:href="@{/reportes}">Generar reporte</a>
+    </p>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>

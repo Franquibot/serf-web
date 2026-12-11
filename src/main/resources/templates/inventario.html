@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inventario')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: cabecera(${activo})}"></header>
+<main id="contenido">
+  <h1>Inventario por filial</h1>
+  <p class="sub">Stock actual de cada filial. Se actualiza solo al registrar productos y ventas.</p>
+  <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+  <section class="tarjeta">
+    <p class="vacio" th:if="${filas.isEmpty()}">No hay existencias registradas.</p>
+    <div class="tabla-scroll" th:unless="${filas.isEmpty()}">
+      <table>
+        <thead><tr><th>País</th><th>Código</th><th>Producto</th><th>Categoría</th><th class="num">Stock</th></tr></thead>
+        <tbody>
+          <tr th:each="f : ${filas}">
+            <td th:text="${f.pais}">País</td>
+            <td th:text="${f.codigo}">SP-X01</td>
+            <td th:text="${f.nombre}">Producto</td>
+            <td th:text="${f.categoria}">Categoría</td>
+            <td class="num" th:text="${f.stock}">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: pie}"></footer>
+</body>
+</html>
