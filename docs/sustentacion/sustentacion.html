@@ -102,40 +102,51 @@
   }
   .mermaid { text-align: center; margin: 10pt 0; page-break-inside: avoid; }
 
-  /* Portada */
+  /* Portada: todo en una sola hoja A4 */
   .portada {
-    min-height: 240mm;
+    height: 247mm; /* A4 útil con márgenes @page ~25mm */
+    max-height: 247mm;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
     text-align: center;
-    padding: 18mm 10mm 14mm;
+    padding: 8mm 8mm 6mm;
     page-break-after: always;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
-  .portada .logo { width: 140px; height: auto; margin-bottom: 18pt; }
+  .portada .logo { width: 110px; height: auto; margin-bottom: 8pt; }
   .portada .institucion {
-    font-size: 14pt;
+    font-size: 13pt;
     font-weight: bold;
     letter-spacing: 0.04em;
     color: var(--zegel);
-    margin: 0 0 4pt;
+    margin: 0 0 2pt;
   }
-  .portada .subinst { font-size: 11pt; color: var(--gris); margin: 0 0 28pt; }
+  .portada .subinst { font-size: 11pt; color: var(--gris); margin: 0 0 10pt; }
   .portada .titulo-trabajo {
-    font-size: 16pt;
+    font-size: 15pt;
     font-weight: bold;
-    margin: 18pt 0 10pt;
-    line-height: 1.35;
+    margin: 10pt 0 8pt;
+    line-height: 1.3;
   }
-  .portada .subtitulo { font-size: 13pt; margin: 0 0 8pt; }
-  .portada .meta { font-size: 12pt; margin-top: 28pt; line-height: 1.7; }
-  .portada .pie-portada { font-size: 11pt; color: var(--gris); margin-top: auto; padding-top: 40pt; }
+  .portada .subtitulo { font-size: 12pt; margin: 0 0 6pt; }
+  .portada .meta { font-size: 12pt; margin-top: 14pt; line-height: 1.55; }
+  .portada .meta p { margin: 0 0 4pt; }
+  .portada .pie-portada {
+    font-size: 11pt;
+    color: var(--gris);
+    margin-top: 12pt;
+    padding-top: 0;
+  }
+  .portada .pie-portada p { margin: 0 0 2pt; }
   .franja {
     width: 100%;
-    height: 6px;
+    height: 5px;
     background: var(--zegel);
-    margin: 10pt 0 18pt;
+    margin: 8pt 0 12pt;
   }
 
   /* Índice */
@@ -186,9 +197,9 @@
     <p class="institucion">ZEGEL</p>
     <p class="subinst">Escuela de Negocios y Emprendimiento</p>
     <div class="franja"></div>
-    <p class="centrado" style="margin-top:18pt;">Programa de estudios de Computación e Informática</p>
-    <p class="centrado">Curso: Patrones de Diseño de Software</p>
-    <p class="centrado">Evaluación parcial</p>
+    <p class="centrado" style="margin-top:8pt;">Programa de estudios de Computación e Informática</p>
+    <p class="centrado" style="margin:4pt 0;">Curso: Patrones de Diseño de Software</p>
+    <p class="centrado" style="margin:0;">Evaluación parcial</p>
   </div>
 
   <div>
@@ -197,14 +208,14 @@
       de Gestión de Reportes Financieros (SERF)
     </p>
     <p class="subtitulo">Caso práctico FinanCorp S.A.</p>
-    <p class="nota-apa centrado">Informe técnico elaborado según estructura APA (7.ª ed.), adaptada a entregable académico.</p>
+    <p class="nota-apa centrado" style="margin:4pt 0 0;">Informe técnico elaborado según estructura APA (7.ª ed.), adaptada a entregable académico.</p>
   </div>
 
   <div class="meta">
     <p><strong>Autor:</strong> Eduardo Gonzales</p>
     <p><strong>Correo institucional:</strong> ln74138755@zegel.pe</p>
     <p><strong>Modalidad:</strong> Individual</p>
-    <p><strong>Docente:</strong> ____________________________</p>
+    <p><strong>Docente:</strong> Jacobo Huaman, Pedro Martin</p>
   </div>
 
   <div class="pie-portada">
